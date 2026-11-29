@@ -3,7 +3,7 @@ const ADMIN = { user: "admin", pass: "123456" };
 /* =============================================== */
 
 const COLORS = { 6: "#0f5c7a", 7: "#2f8f6b", 8: "#c9791a", 9: "#8a3f6b" };
-const mkLessons = () => [{ title: "Bài 1: Tên bài học", slides: "", video: "" }];
+const mkLessons = () => [{ title: "Bài 1: Tên bài học", slides: [], video: [] }];
 const DEF = {
   site: { name: "Kho học liệu số", logo: "", intro: "Nơi các em xem bài giảng, video thực hành và thông tin của trường. Chọn một mục bên dưới để bắt đầu." },
   teachers: [{ name: "Thầy/Cô Nguyễn Văn A", photo: "", desc: "Giáo viên bộ môn. Hãy cập nhật đoạn giới thiệu ngắn ở trang Quản trị." }],
@@ -15,7 +15,7 @@ let D = JSON.parse(JSON.stringify(DEF));
 let isAdmin = sessionStorage.getItem("adm") === "1";
 let atab = "site", lessonTab = "ly-thuyet";
 /* Dán link Web app của Google Apps Script vào giữa hai dấu ngoặc kép */
-const API = "https://script.google.com/macros/s/AKfycbwTTfhe4_hWyrph3KqzoFK-In0JTW3xq5eVRa-YZqBsL7yYAP1SuLzqTAagvXXirVqmUQ/exec";
+const API = "";
 let who = JSON.parse(sessionStorage.getItem("who") || "null"), after = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -71,11 +71,10 @@ const views = {
   },
   lesson(g, i) {
     const l = (D.grades[g] || {}).lessons?.[i]; if (!l) return views.grade(g);
-    const ly = lessonTab === "ly-thuyet";
+    const ly = lessonTab === "ly-thuyet", list = (ly ? l.slides : l.video).filter(x => x.url);
     return `<a class="crumb" href="#/bai-giang/${g}">‹ Lớp ${g}</a><h1>${esc(l.title)}</h1>
     <div class="seg"><button data-tab="ly-thuyet" class="${ly ? "on" : ""}">Lý thuyết</button><button data-tab="thuc-hanh" class="${ly ? "" : "on"}">Thực hành</button></div>
-    ${ly ? frame(l.slides, "Bản trình chiếu") : frame(l.video, "Video thực hành")}
-    ${(ly ? l.slides : l.video) ? `<p class="note" style="margin-top:10px"><a href="${esc((ly ? l.slides : l.video))}" target="_blank" rel="noopener">Mở trong tab mới</a> nếu không xem được.</p>` : ""}`;
+    ${list.length ? list.map((x, k) => `<h3 style="margin-top:18px">${esc(x.name || (ly ? "Bài giảng " : "Video ") + (k + 1))}</h3>${frame(x.url, x.name)}<p class="note" style="margin-top:8px"><a href="${esc(x.url)}" target="_blank" rel="noopener">Mở trong tab mới</a> nếu không xem được.</p>`).join("") : frame("")}`;
   },
   teachers() {
     return `<h1>Giáo viên</h1>${D.teachers.map(t => `<section class="sec"><div class="row"><img class="ava" src="${esc(imgUrl(t.photo))}" alt="" onerror="this.style.visibility='hidden'"><h3>${esc(t.name)}</h3></div><p>${esc(t.desc)}</p></section>`).join("")}`;
@@ -97,6 +96,7 @@ const views = {
 const fld = (label, path, val, type = "text") => `<label>${label}</label>` + (type === "area" ? `<textarea data-p="${path}">${esc(val)}</textarea>` : `<input data-p="${path}" value="${esc(val)}">`);
 const imgFld = (label, path, val) => `<label>${label} (dán link hoặc chọn ảnh)</label><input data-p="${path}" value="${esc(val && val.startsWith("data:") ? "(ảnh đã tải lên)" : val)}"><input type="file" accept="image/*" data-img="${path}" style="margin-top:6px">`;
 
+const items = (label, key, g, i, arr) => `<label>${label}</label>` + arr.map((x, k) => `<div class="item"><input data-p="grades.${g}.lessons.${i}.${key}.${k}.name" placeholder="Tên (vd: Phần ${k + 1})" value="${esc(x.name)}"><input data-p="grades.${g}.lessons.${i}.${key}.${k}.url" placeholder="Dán link" value="${esc(x.url)}"><button class="btn del sm" data-act="del-item" data-k="${key}" data-i="${i}" data-j="${k}">Xóa</button></div>`).join("") + `<button class="btn sec2 sm" data-act="add-item" data-k="${key}" data-i="${i}">+ Thêm ${key === "slides" ? "bản trình chiếu" : "video"}</button>`;
 function adminView() {
   if (!isAdmin) return `<div class="empty">Bạn cần đăng nhập quản trị. <a href="#/tai-khoan">Đăng nhập</a></div>`;
   const tabs = [["site", "Chung"], ["teachers", "Giáo viên"], ["place", "Địa điểm"], [6, "Lớp 6"], [7, "Lớp 7"], [8, "Lớp 8"], [9, "Lớp 9"], ["hs", "Học sinh"], ["bt", "Bài tập"], ["cd", "Chấm điểm"], ["bd", "Bảng điểm"]];
@@ -107,7 +107,7 @@ function adminView() {
   else if (["hs", "bt", "cd", "bd"].includes(atab)) { body = '<div id="ax"></div>'; after = adminAsync; }
   else { const g = atab, G = D.grades[g];
     body = fld("Mô tả lớp", `grades.${g}.desc`, G.desc, "area") + imgFld("Ảnh bìa sách giáo khoa", `grades.${g}.cover`, G.cover) +
-      G.lessons.map((l, i) => `<div class="sec"><h3>Bài ${i + 1}</h3>${fld("Tên bài", `grades.${g}.lessons.${i}.title`, l.title)}${fld("Link bản trình chiếu (Google Drive / Google Slides)", `grades.${g}.lessons.${i}.slides`, l.slides)}${fld("Link video thực hành (Google Drive)", `grades.${g}.lessons.${i}.video`, l.video)}<div class="bar"><button class="btn del sm" data-act="del-l" data-i="${i}">Xóa bài</button></div></div>`).join("") + `<button class="btn" data-act="add-l">+ Thêm bài học</button>`; }
+      G.lessons.map((l, i) => `<div class="sec"><h3>Bài ${i + 1}</h3>${fld("Tên bài", `grades.${g}.lessons.${i}.title`, l.title)}${items("Bản trình chiếu lý thuyết (Google Drive / Google Slides)", "slides", g, i, l.slides)}${items("Video thực hành (Google Drive)", "video", g, i, l.video)}<div class="bar"><button class="btn del sm" data-act="del-l" data-i="${i}">Xóa bài</button></div></div>`).join("") + `<button class="btn" data-act="add-l">+ Thêm bài học</button>`; }
   return `<h1>Quản trị</h1>
   <div class="sec"><b>Cách đăng nội dung lên web:</b><p class="note">1) Sửa nội dung bên dưới → 2) bấm "Tải data.json" → 3) tải file đó lên GitHub (thay file data.json cũ). Học sinh sẽ thấy nội dung mới sau ít phút.</p>
   <div class="bar"><button class="btn" data-act="export">Tải data.json</button><button class="btn sec2" data-act="logout">Đăng xuất</button></div></div>
@@ -161,7 +161,9 @@ document.addEventListener("click", e => {
   if (act === "logout") doLogout();
   if (act === "add-t") { D.teachers.push({ name: "Họ tên", photo: "", desc: "" }); draft(); render(); }
   if (act === "del-t" && confirm("Xóa giáo viên này?")) { D.teachers.splice(i, 1); draft(); render(); }
-  if (act === "add-l") { D.grades[atab].lessons.push({ title: "Bài mới", slides: "", video: "" }); draft(); render(); }
+  if (act === "add-l") { D.grades[atab].lessons.push({ title: "Bài mới", slides: [], video: [] }); draft(); render(); }
+  if (act === "add-item") { D.grades[atab].lessons[i][t.dataset.k].push({ name: "", url: "" }); draft(); render(); }
+  if (act === "del-item") { D.grades[atab].lessons[i][t.dataset.k].splice(t.dataset.j, 1); draft(); render(); }
   if (act === "del-l" && confirm("Xóa bài học này?")) { D.grades[atab].lessons.splice(i, 1); draft(); render(); }
   if (act === "export") exportHtml();
 });
@@ -283,6 +285,8 @@ async function loadData() {
   try { const r = await fetch("data.json?v=" + Date.now()); if (r.ok) d = await r.json(); } catch { }
   if (isAdmin) { try { const s = localStorage.getItem("khlsDraft"); if (s) d = JSON.parse(s); } catch { } }
   D = Object.assign(JSON.parse(JSON.stringify(DEF)), d || {});
+  const arr = v => Array.isArray(v) ? v : (v ? [{ name: "", url: v }] : []);
+  Object.values(D.grades).forEach(G => G.lessons.forEach(l => { l.slides = arr(l.slides); l.video = arr(l.video); }));
   render();
 }
 window.addEventListener("hashchange", render);

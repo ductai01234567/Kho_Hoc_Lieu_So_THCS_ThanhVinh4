@@ -28,73 +28,143 @@
       "lessons": [
         {
           "title": "Bài mới",
-          "slides": "",
-          "video": ""
+          "slides": [],
+          "video": []
         },
         {
           "title": "Bài mới",
-          "slides": "",
-          "video": ""
+          "slides": [],
+          "video": []
         },
         {
           "title": "Bài mới",
-          "slides": "",
-          "video": ""
+          "slides": [],
+          "video": []
         },
         {
           "title": "Bài mới",
-          "slides": "",
-          "video": ""
+          "slides": [],
+          "video": []
         },
         {
           "title": "Bài mới",
-          "slides": "",
-          "video": ""
+          "slides": [],
+          "video": []
         },
         {
           "title": "Bài mới",
-          "slides": "",
-          "video": ""
+          "slides": [],
+          "video": []
         },
         {
           "title": "Bài 7: Tìm kiếm thông tin trên Internet",
-          "slides": "https://docs.google.com/presentation/d/1xJ8bXsRLDh9umSqVtL6Qw0b76CSwWFlS/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true",
-          "video": ""
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1xJ8bXsRLDh9umSqVtL6Qw0b76CSwWFlS/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
         },
         {
           "title": "Bài 8: Thư điện tử",
-          "slides": "https://docs.google.com/presentation/d/1tvkoi0_PDr1ErizjNSX0YIrYZyPASD83/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true",
-          "video": ""
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1tvkoi0_PDr1ErizjNSX0YIrYZyPASD83/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
         },
         {
           "title": "Bài 9: An toàn thông tin trên Internet",
-          "slides": "https://docs.google.com/presentation/d/1UT4ys87XHkowBH0Qx3OtyVz4hcgsOXlG/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true",
-          "video": ""
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1UT4ys87XHkowBH0Qx3OtyVz4hcgsOXlG/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
         },
         {
           "title": "Bài 10: Sơ đồ tư duy",
-          "slides": "https://docs.google.com/presentation/d/16a8WZAicsrdzMrXrT0cmkYnYySx7rEBz/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true",
-          "video": ""
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/16a8WZAicsrdzMrXrT0cmkYnYySx7rEBz/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
         },
         {
           "title": "Bài 11: Định dạng văn bản",
-          "slides": "https://docs.google.com/presentation/d/1C66SqZrb3qhH-HoCul-CT5hQCORgBb9r/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true",
-          "video": ""
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1C66SqZrb3qhH-HoCul-CT5hQCORgBb9r/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
         },
         {
           "title": "Bài 12: Trình bày thông tin ở dạng bảng",
-          "slides": "https://docs.google.com/presentation/d/1AOAk4m7jdGgsVQWVORHnEd7rKmncHfS8/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true",
-          "video": ""
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1AOAk4m7jdGgsVQWVORHnEd7rKmncHfS8/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
         },
         {
           "title": "Bài 13: Thực hành: Tìm kiếm và thay thế",
-          "slides": "https://docs.google.com/presentation/d/1XVrJ6rphbaardn1y6g1Hen6gDyNKurvc/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true",
-          "video": ""
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1XVrJ6rphbaardn1y6g1Hen6gDyNKurvc/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
         },
         {
           "title": "Bài 14: Thực hành tổng hợp: Hoàn thiện sổ lưu niệm",
-          "slides": "https://docs.google.com/presentation/d/1QDqcTgBrNXPuOGD-2jKrBXqD7D410xs7/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true",
-          "video": ""
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1QDqcTgBrNXPuOGD-2jKrBXqD7D410xs7/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
+        },
+        {
+          "title": "Bài 15: Thuật toán",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1T5aqo2Arzx_lJgwpGVcfik_wwJSrna3l/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
+        },
+        {
+          "title": "Bài 16: Các cấu trúc điều khiển",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1xd_l6fH4ChIldPAKMQaPvghdrNL0bw_l/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
+        },
+        {
+          "title": "Bài 17: Chương trình máy tính",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1gv5xCFKaCcpVii33LMsXCwRvEmZ_Q_yx/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
         }
       ]
     },
@@ -104,8 +174,8 @@
       "lessons": [
         {
           "title": "Bài 1: Tên bài học",
-          "slides": "",
-          "video": ""
+          "slides": [],
+          "video": []
         }
       ]
     },
@@ -115,8 +185,8 @@
       "lessons": [
         {
           "title": "Bài 1: Tên bài học",
-          "slides": "",
-          "video": ""
+          "slides": [],
+          "video": []
         }
       ]
     },
@@ -126,8 +196,8 @@
       "lessons": [
         {
           "title": "Bài 1: Tên bài học",
-          "slides": "",
-          "video": ""
+          "slides": [],
+          "video": []
         }
       ]
     }

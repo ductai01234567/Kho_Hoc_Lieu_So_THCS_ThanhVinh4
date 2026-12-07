@@ -23,7 +23,7 @@ let D = JSON.parse(JSON.stringify(DEF));
 let isAdmin = sessionStorage.getItem("adm") === "1";
 let atab = "site", lessonTab = "ly-thuyet";
 /* Dán link Web app của Google Apps Script vào giữa hai dấu ngoặc kép */
-const API = "https://script.google.com/macros/s/AKfycbwTTfhe4_hWyrph3KqzoFK-In0JTW3xq5eVRa-YZqBsL7yYAP1SuLzqTAagvXXirVqmUQ/exec";
+const API = "";
 let who = JSON.parse(sessionStorage.getItem("who") || "null"), after = null;
 const $ = s => document.querySelector(s);
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -104,7 +104,7 @@ const views = {
   },
   account() {
     if (who || isAdmin) return `<h1>Tài khoản</h1><div id="ax"></div>`;
-    return `<h1>Đăng nhập</h1><div class="sec"><p>Học sinh và giáo viên đăng nhập bằng tài khoản do giáo viên cấp.</p><label for="u">Tên đăng nhập</label><input id="u" autocomplete="username"><label for="p">Mật khẩu</label><input id="p" type="password" autocomplete="current-password"><div class="bar"><button class="btn" data-act="login">Đăng nhập</button></div></div>
+    return `<h1>Đăng nhập</h1><div class="sec"><p>Học sinh và giáo viên đăng nhập bằng tài khoản do giáo viên cấp.</p><label for="u">Tên đăng nhập</label><input id="u" name="khls-ma" autocomplete="off" autocapitalize="none" spellcheck="false" readonly onfocus="this.removeAttribute('readonly')"><label for="p">Mật khẩu</label><input id="p" name="khls-mk" type="password" autocomplete="new-password"><div class="bar"><button class="btn" data-act="login">Đăng nhập</button></div></div>
     <div class="sec"><p class="note">Chưa có tài khoản vẫn xem được bài giảng.</p><a class="btn sec2" href="#/bai-giang">Xem bài giảng</a></div>`;
   }
 };
@@ -225,8 +225,8 @@ async function pageAccount() {
   box.innerHTML = wait; const r = await api("profile"); if (!r.ok) return bad(box, r);
   const p = r.profile;
   box.innerHTML = `<div class="sec"><h2>Thông tin cá nhân</h2><p class="note">Tên đăng nhập: <b>${esc(p.user)}</b> · Khối ${esc(p.grade)}</p>
-  <label>Họ tên</label><input id="f-name" value="${esc(p.name)}"><label>Lớp</label><input id="f-class" value="${esc(p.class)}"><label>Ngày sinh</label><input id="f-dob" placeholder="vd: 15/03/2012" value="${esc(p.dob)}"><label>Số điện thoại</label><input id="f-phone" inputmode="tel" value="${esc(p.phone)}"><div class="bar"><button class="btn" data-act="save-prof">Lưu thông tin</button></div></div>
-  <div class="sec"><h2>Đổi mật khẩu</h2><label>Mật khẩu cũ</label><input id="f-old" type="password"><label>Mật khẩu mới</label><input id="f-new" type="password"><div class="bar"><button class="btn" data-act="change-pass">Đổi mật khẩu</button></div></div>
+  <label>Họ tên</label><input id="f-name" autocomplete="off" value="${esc(p.name)}"><label>Lớp</label><input id="f-class" autocomplete="off" value="${esc(p.class)}"><label>Ngày sinh</label><input id="f-dob" autocomplete="off" placeholder="vd: 15/03/2012" value="${esc(p.dob)}"><label>Số điện thoại</label><input id="f-phone" name="khls-sdt" inputmode="tel" autocomplete="off" value="${esc(p.phone)}"><div class="bar"><button class="btn" data-act="save-prof">Lưu thông tin</button></div></div>
+  <div class="sec"><h2>Đổi mật khẩu</h2><label>Mật khẩu cũ</label><input id="f-old" name="khls-mk-cu" type="password" autocomplete="new-password"><label>Mật khẩu mới</label><input id="f-new" name="khls-mk-moi" type="password" autocomplete="new-password"><div class="bar"><button class="btn" data-act="change-pass">Đổi mật khẩu</button></div></div>
   <div class="bar"><a class="btn" href="#/bai-tap">Bài tập của tôi</a><button class="btn sec2" data-act="logout">Đăng xuất</button></div>`;
 }
 async function pageTasks(id) {
@@ -308,5 +308,8 @@ async function loadData() {
   Object.values(D.grades).forEach(G => G.lessons.forEach(l => { l.slides = arr(l.slides); l.video = arr(l.video); }));
   render();
 }
+/* Tắt gợi ý tự điền của trình duyệt cho mọi ô nhập */
+const noFill = () => document.querySelectorAll("#app input:not([autocomplete]),#app textarea:not([autocomplete])").forEach(el => { el.autocomplete = el.type === "password" ? "new-password" : "off"; });
+new MutationObserver(noFill).observe($("#app"), { childList: true, subtree: true });
 window.addEventListener("hashchange", render);
 loadData();

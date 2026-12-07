@@ -2,7 +2,15 @@
 const ADMIN = { user: "admin", pass: "123456" };
 /* =============================================== */
 
-const COLORS = { 6: "#0f5c7a", 7: "#2f8f6b", 8: "#c9791a", 9: "#8a3f6b" };
+const COLORS = { 6: "#3b7cf0", 7: "#23905c", 8: "#d9672b", 9: "#7c5ce0" };
+const ic = d => `<svg viewBox="0 0 24 24" aria-hidden="true">${d}</svg>`;
+const ICON = {
+  book: ic('<path d="M4 5.5A1.5 1.5 0 0 1 5.5 4H11v15H5.5A1.5 1.5 0 0 0 4 20.5zM20 5.5A1.5 1.5 0 0 0 18.5 4H13v15h5.5a1.5 1.5 0 0 1 1.5 1.5z"/>'),
+  task: ic('<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4h6v3H9zM9 14l2 2 4-4"/>'),
+  user: ic('<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>'),
+  pin: ic('<path d="M12 21s7-6.2 7-11a7 7 0 0 0-14 0c0 4.8 7 11 7 11z"/><circle cx="12" cy="10" r="2.5"/>')
+};
+const HERO_SVG = '<svg viewBox="0 0 120 90" aria-hidden="true"><path d="M10 42l50-14 50 14v36l-50-12-50 12z" fill="#fff" opacity=".92"/><path d="M60 28v48" stroke="#f2a38f" stroke-width="3"/><path d="M28 20l32-12 32 12-32 12z" fill="#2e3f52"/><path d="M92 24v14" stroke="#e8a317" stroke-width="3"/></svg>';
 const mkLessons = () => [{ title: "Bài 1: Tên bài học", slides: [], video: [] }];
 const DEF = {
   site: { name: "Kho học liệu số", logo: "", intro: "Nơi các em xem bài giảng, video thực hành và thông tin của trường. Chọn một mục bên dưới để bắt đầu." },
@@ -47,16 +55,21 @@ const logoHtml = () => D.site.logo ? `<img class="logo" src="${esc(imgUrl(D.site
 /* ===== Trang cho học sinh ===== */
 const views = {
   home() {
-    const t = D.teachers[0];
-    return `<section class="hero"><h1>${esc(D.site.name)}</h1><p>${esc(D.site.intro)}</p></section>
-    <nav class="menu">
-      <a href="#/bai-giang">Bài giảng <span>Lớp 6, 7, 8, 9</span></a>
-      <a href="#/bai-tap">Bài tập <span>Nộp bài, xem điểm</span></a>
-      <a href="#/giao-vien">Giáo viên <span>${D.teachers.length} giáo viên</span></a>
-      <a href="#/dia-diem">Địa điểm <span>Xem bản đồ</span></a>
-    </nav>
-    ${t ? `<section class="sec"><h2>Giáo viên</h2><div class="row"><img class="ava" src="${esc(imgUrl(t.photo))}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p></div></div><a href="#/giao-vien">Xem tất cả</a></section>` : ""}
-    <section class="sec"><h2>Địa điểm</h2><p>${esc(D.place.desc)}</p><a href="#/dia-diem">Xem bản đồ</a></section>`;
+    const t = D.teachers[0], n = [6, 7, 8, 9].reduce((s, g) => s + D.grades[g].lessons.length, 0);
+    const card = (href, c, icon, title, sub, badge, btn) => `<a class="fc" href="${href}" style="--c:${c}"><div class="fi"><span class="ic">${ICON[icon]}</span></div><div class="fb"><h3>${title}</h3><p>${sub}</p><span class="pill">${badge}</span><span class="fbtn">${btn} →</span></div></a>`;
+    return `<section class="hero"><div><p class="hi">${who ? "Xin chào, " + esc(who.name) + "!" : "Chào mừng bạn đến với"}</p><h1>${esc(D.site.name)}</h1><p>${esc(D.site.intro)}</p></div>${HERO_SVG}</section>
+    <div class="fcs">
+      ${card("#/bai-giang", "#23905c", "book", "Bài giảng", "Slide và video thực hành", n + " bài học", "Xem ngay")}
+      ${card("#/bai-tap", "#e5573a", "task", "Bài tập", "Nộp bài, xem điểm", "Cho lớp 6 - 9", "Làm bài")}
+      ${card("#/giao-vien", "#3b7cf0", "user", "Giáo viên", "Gặp các thầy cô", D.teachers.length + " giáo viên", "Xem ngay")}
+      ${card("#/dia-diem", "#7c5ce0", "pin", "Địa điểm", "Bản đồ đến trường", "Google Maps", "Xem bản đồ")}
+    </div>
+    <h2 class="sh">Chọn khối lớp</h2>
+    <div class="chips">${[6, 7, 8, 9].map(g => `<a href="#/bai-giang/${g}" style="--c:${COLORS[g]}"><b>Lớp ${g}</b><span>${D.grades[g].lessons.length} bài</span></a>`).join("")}</div>
+    <div class="two">
+      ${t ? `<section class="sec"><h2>Giáo viên</h2><div class="row"><img class="ava" src="${esc(imgUrl(t.photo))}" alt="" onerror="this.style.visibility='hidden'"><div><h3>${esc(t.name)}</h3><p>${esc(t.desc)}</p></div></div><a href="#/giao-vien">Xem tất cả</a></section>` : ""}
+      <section class="sec"><h2>Địa điểm</h2><p>${esc(D.place.desc)}</p><a href="#/dia-diem">Xem bản đồ</a></section>
+    </div>`;
   },
   grades() {
     return `<h1>Bài giảng</h1><p>Chọn khối lớp để xem danh sách bài học.</p><div class="grades">${[6, 7, 8, 9].map(g => {
@@ -66,15 +79,19 @@ const views = {
   },
   grade(g) {
     const G = D.grades[g]; if (!G) return views.grades();
-    return `<a class="crumb" href="#/bai-giang">‹ Bài giảng</a><h1>Lớp ${g}</h1><p>${esc(G.desc)}</p>
-    <ul class="lessons">${G.lessons.map((l, i) => `<li><a href="#/bai-giang/${g}/${i}">${esc(l.title)}</a></li>`).join("") || '<li class="empty">Chưa có bài học.</li>'}</ul>`;
+    return `<a class="crumb" href="#/bai-giang">‹ Bài giảng</a>
+    <section class="banner" style="--c:${COLORS[g]}"><div><h1>Lớp ${g}</h1><p>${esc(G.desc)}</p><span class="pill w">${G.lessons.length} bài học</span></div>${G.cover ? `<img src="${esc(imgUrl(G.cover))}" alt="Bìa sách lớp ${g}">` : ""}</section>
+    <ul class="lessons">${G.lessons.map((l, i) => `<li><a href="#/bai-giang/${g}/${i}"><span class="no">${i + 1}</span><span class="tt">${esc(l.title)}</span><span class="go">›</span></a></li>`).join("") || '<li class="empty">Chưa có bài học.</li>'}</ul>`;
   },
   lesson(g, i) {
-    const l = (D.grades[g] || {}).lessons?.[i]; if (!l) return views.grade(g);
+    const G = D.grades[g], l = (G || {}).lessons?.[i]; if (!l) return views.grade(g);
     const ly = lessonTab === "ly-thuyet", list = (ly ? l.slides : l.video).filter(x => x.url);
-    return `<a class="crumb" href="#/bai-giang/${g}">‹ Lớp ${g}</a><h1>${esc(l.title)}</h1>
+    const ns = l.slides.filter(x => x.url).length, nv = l.video.filter(x => x.url).length;
+    return `<div class="lw"><div class="main"><a class="crumb" href="#/bai-giang/${g}">‹ Lớp ${g}</a><h1>${esc(l.title)}</h1>
+    <div class="meta"><span class="pill">${ns} bản trình chiếu</span><span class="pill">${nv} video</span></div>
     <div class="seg"><button data-tab="ly-thuyet" class="${ly ? "on" : ""}">Lý thuyết</button><button data-tab="thuc-hanh" class="${ly ? "" : "on"}">Thực hành</button></div>
-    ${list.length ? list.map((x, k) => `<h3 style="margin-top:18px">${esc(x.name || (ly ? "Bài giảng " : "Video ") + (k + 1))}</h3>${frame(x.url, x.name)}<p class="note" style="margin-top:8px"><a href="${esc(x.url)}" target="_blank" rel="noopener">Mở trong tab mới</a> nếu không xem được.</p>`).join("") : frame("")}`;
+    ${list.length ? list.map((x, k) => `<section class="sec"><h3>${esc(x.name || (ly ? "Bài giảng " : "Video ") + (k + 1))}</h3>${frame(x.url, x.name)}<p class="note" style="margin:8px 0 0"><a href="${esc(x.url)}" target="_blank" rel="noopener">Mở trong tab mới</a> nếu không xem được.</p></section>`).join("") : frame("")}</div>
+    <aside class="side"><h3>Nội dung bài học</h3><ul class="lessons">${G.lessons.map((x, k) => `<li><a href="#/bai-giang/${g}/${k}" class="${k === +i ? "cur" : ""}"><span class="no">${k + 1}</span><span class="tt">${esc(x.title)}</span></a></li>`).join("")}</ul></aside></div>`;
   },
   teachers() {
     return `<h1>Giáo viên</h1>${D.teachers.map(t => `<section class="sec"><div class="row"><img class="ava" src="${esc(imgUrl(t.photo))}" alt="" onerror="this.style.visibility='hidden'"><h3>${esc(t.name)}</h3></div><p>${esc(t.desc)}</p></section>`).join("")}`;
@@ -121,6 +138,8 @@ function render() {
   const key = r || "";
   document.querySelectorAll("#nav a").forEach(x => x.classList.toggle("on", x.dataset.r === (key === "admin" ? "tai-khoan" : key)));
   $("#brand").innerHTML = logoHtml() + `<span>${esc(D.site.name)}</span>`;
+  $("#me").innerHTML = who ? `<span class="av">${esc((who.name || "G")[0])}</span><span class="nm">${esc(who.name || "")}</span>` : `<span class="lg">Đăng nhập</span>`;
+  $("#app").dataset.r = key;
   document.title = D.site.name;
   after = null;
   let html;

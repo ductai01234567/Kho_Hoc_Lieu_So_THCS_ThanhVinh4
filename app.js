@@ -1,5 +1,5 @@
 /* ===== CẤU HÌNH: đổi tài khoản admin ở đây ===== */
-const ADMIN = { user: "admin", pass: "123456" };
+const ADMIN = { user: "admin", pass: "1234567" };
 /* =============================================== */
 
 const COLORS = { 6: "#3b7cf0", 7: "#23905c", 8: "#d9672b", 9: "#7c5ce0" };

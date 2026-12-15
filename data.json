@@ -223,7 +223,7 @@
           "video": []
         },
         {
-          "title": "Bài 9a: Sử dụng công cụ xác thực dữ liệu",
+          "title": "Bài 9: Trình bày bảng tính",
           "slides": [
             {
               "name": "",
@@ -233,7 +233,7 @@
           "video": []
         },
         {
-          "title": "Bài 10a: Sử dụng hàm COUNTIF",
+          "title": "Bài 10: Hoàn thiện bảng tính",
           "slides": [
             {
               "name": "",
@@ -243,7 +243,7 @@
           "video": []
         },
         {
-          "title": "Bài 11a: Sử dụng hàm SUMIF",
+          "title": "Bài 11: Tạo bài trình chiếu",
           "slides": [
             {
               "name": "",
@@ -253,28 +253,53 @@
           "video": []
         },
         {
-          "title": "Bài mới",
-          "slides": [],
+          "title": "Bài 12: Định dạng đối tượng trên trang chiếu",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1QO7DgQGzWd2sMMqCDwj4ZA2GQeFAkU-I/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
           "video": []
         },
         {
-          "title": "Bài mới",
-          "slides": [],
+          "title": "Bài 13: Thực hành tổng hợp: Hoàn thiện bài trình chiếu",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1mxSkTWP8cNg0JMwK0aI_mRSodpeswqdq/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
           "video": []
         },
         {
-          "title": "Bài mới",
-          "slides": [],
+          "title": "Bài 14: Thuật toán tìm kiếm tuần tự",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1XhPS20sEqB_zxzPNIO8B_l4w8wfluP5m/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
           "video": []
         },
         {
-          "title": "Bài mới",
-          "slides": [],
+          "title": "Bài 15: Thuật toán tìm kiếm nhị phân",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1WMu4OUr3nJpqSqfSor4XXM_JlsZETui1/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
           "video": []
         },
         {
-          "title": "Bài mới",
-          "slides": [],
+          "title": "Bài 16: Thuật toán sắp xếp",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1V2eX_zSg8Rk5ZvJc-jxH4MuWPsoAyowL/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
           "video": []
         }
       ]
@@ -285,6 +310,96 @@
       "lessons": [
         {
           "title": "Bài 1: Tên bài học",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài 7: Trực quan hóa dữ liệu",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1GMScioMyfT5J5U-UbV0hv0hRB2HMqU21/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
+        },
+        {
+          "title": "Bài 8a: Làm việc với danh sách dạng liệt kê và hình ảnh trong văn bản",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1oizXSGOaGtVlMYNJkivSSlZwFQGOR9iy/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
+        },
+        {
+          "title": "Bài 9a: Tạo đầu trang, chân trang cho văn bản",
+          "slides": [
+            {
+              "name": "",
+              "url": "https://docs.google.com/presentation/d/1YxH6jLi9-6l3AQucEhSmWkRhhINa9jLD/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
+            }
+          ],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
+          "slides": [],
+          "video": []
+        },
+        {
+          "title": "Bài mới",
           "slides": [],
           "video": []
         }

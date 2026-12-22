@@ -200,7 +200,12 @@
         {
           "title": "Bài mới",
           "slides": [],
-          "video": []
+          "video": [
+            {
+              "name": "",
+              "url": "https://drive.google.com/file/d/1MO3OzCOnJxndDmyt_ZRoQMVLonpotm4h/view?usp=sharing"
+            }
+          ]
         },
         {
           "title": "Bài 7: Tính toán tự động trên bảng tính",
@@ -210,7 +215,12 @@
               "url": "https://docs.google.com/presentation/d/1KO9YFaM-XtyloMd8buZhLUoOnFLCUVGJ/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
             }
           ],
-          "video": []
+          "video": [
+            {
+              "name": "",
+              "url": "https://drive.google.com/file/d/1pBQoHVr1Myd5pwqI39ycHbgk3EUvfq2D/view?usp=sharing"
+            }
+          ]
         },
         {
           "title": "Bài 8: Công cụ hỗ trợ tính toán",
@@ -220,7 +230,12 @@
               "url": "https://docs.google.com/presentation/d/19uaA2-WhYVjrF_N11mOlXCIdSAg8KACY/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
             }
           ],
-          "video": []
+          "video": [
+            {
+              "name": "",
+              "url": "https://drive.google.com/file/d/15plb2IR5USfV3Q3i4gKnJcPQPwzZXj0G/view?usp=sharing"
+            }
+          ]
         },
         {
           "title": "Bài 9: Trình bày bảng tính",
@@ -230,7 +245,12 @@
               "url": "https://docs.google.com/presentation/d/1mglbFvep2RU7sEG_iBFiqrOWUNqXTNIt/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
             }
           ],
-          "video": []
+          "video": [
+            {
+              "name": "",
+              "url": "https://drive.google.com/file/d/1FjoPirwhZdW6vTU8o62Uh17uHQIc-ooz/view?usp=sharing"
+            }
+          ]
         },
         {
           "title": "Bài 10: Hoàn thiện bảng tính",
@@ -240,7 +260,12 @@
               "url": "https://docs.google.com/presentation/d/14oxBC_CdE236TXRTCpqb8YWt-128VJ6u/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
             }
           ],
-          "video": []
+          "video": [
+            {
+              "name": "",
+              "url": "https://drive.google.com/file/d/1_2gs1eeeTlOLcBAME0LLmVIYaDcMyyGo/view?usp=sharing"
+            }
+          ]
         },
         {
           "title": "Bài 11: Tạo bài trình chiếu",
@@ -331,12 +356,30 @@
         {
           "title": "Bài mới",
           "slides": [],
-          "video": []
+          "video": [
+            {
+              "name": "",
+              "url": "https://drive.google.com/file/d/1czzZxYn1oscQoU60yMdd87a-JoVsLOeN/view?usp=sharing"
+            }
+          ]
         },
         {
           "title": "Bài mới",
           "slides": [],
-          "video": []
+          "video": [
+            {
+              "name": "Sắp xếp dữ liệu theo một tiêu chí",
+              "url": "https://drive.google.com/file/d/1KtkPoshRG38tty9HOX240tp1__k59q4-/view?usp=sharing"
+            },
+            {
+              "name": "Sắp xếp dữ liệu theo nhiều tiêu chí",
+              "url": "https://drive.google.com/file/d/1ULx3qUhj5vvkvFwzrUvqG58mDST1BS-F/view?usp=sharing"
+            },
+            {
+              "name": "Lọc dữ liệu",
+              "url": "https://drive.google.com/file/d/18DKsc6iC6-3CdXAsnxRVCivgGpvFtLej/view?usp=sharing"
+            }
+          ]
         },
         {
           "title": "Bài 7: Trực quan hóa dữ liệu",
@@ -346,7 +389,12 @@
               "url": "https://docs.google.com/presentation/d/1GMScioMyfT5J5U-UbV0hv0hRB2HMqU21/edit?usp=sharing&ouid=107092528366911577779&rtpof=true&sd=true"
             }
           ],
-          "video": []
+          "video": [
+            {
+              "name": "",
+              "url": "https://drive.google.com/file/d/1Cy2gQycsG5GVnscAyVJHonjMED5IB_y2/view?usp=sharing"
+            }
+          ]
         },
         {
           "title": "Bài 8a: Làm việc với danh sách dạng liệt kê và hình ảnh trong văn bản",
